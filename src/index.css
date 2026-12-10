@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f2f5f0;color:#1c2b1e}
+a{color:#0b6b3a}
+button{cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.cover{background:#fff;border:1px solid #dfe8dd;border-radius:16px;overflow:hidden;margin-bottom:16px}
+.cover svg{display:block;width:100%;height:auto}
+.cover-text{padding:16px;text-align:center}
+.cover-text h1{margin:0;font-size:42px;color:#0b3d24}
+.cover-text h1 span{color:#1a9e4b}
+.cover-text p{margin:6px 0 0;color:#4a5a4d}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{padding:10px 14px;border-radius:999px;border:1px solid #bcd8c2;background:#fff;font-weight:700}
+.tabs button.active{background:#0b6b3a;color:#fff;border-color:#0b6b3a}
+.card{background:#fff;border:1px solid #dfe8dd;border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px}
+.card h3{margin:14px 0 8px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #c4d2c6;border-radius:8px;font-size:15px;background:#fff}
+input[type=checkbox]{width:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.cover-text h1{font-size:32px}}
+.btn{background:#0b6b3a;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;margin-top:10px}
+.btn.secondary{background:#eef3ee;color:#0b3d24;border:1px solid #bcd8c2}
+.btn.danger{background:#b42318}
+.btn.small{padding:6px 10px;font-size:13px;margin:4px 4px 0 0}
+.btn:disabled{opacity:.55}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{border:1px solid #bcd8c2;background:#f4faf4;border-radius:999px;padding:6px 10px;font-size:13px}
+.chip.active{background:#0b6b3a;color:#fff}
+.badge{display:inline-block;background:#e6f4ea;color:#0b6b3a;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;margin-right:6px}
+.badge.reserva{background:#fff3cd;color:#7a5b00}
+.badge.cancelada{background:#fdecea;color:#b42318}
+.badge.lotada{background:#0b6b3a;color:#fff}
+.bar{height:10px;background:#e3ece3;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar>div{height:100%;background:#1a9e4b}
+.warn{background:#fff7d6;border:1px solid #f0d060;border-radius:10px;padding:10px;margin:10px 0;font-weight:700}
+.alert{background:#fdecea;border:1px solid #f2b8b5;border-radius:10px;padding:10px;margin:10px 0}
+.ok{background:#e6f4ea;border:1px solid #a8d5b5;border-radius:10px;padding:10px;margin:10px 0}
+.muted{color:#5a6b5e;font-size:14px}
+.stars button{background:none;border:0;font-size:26px;padding:2px;color:#f5a623}
+.stars button.off{color:#cfd8cf}
+.pixbox{background:#f4faf4;border:1px dashed #7fb98d;border-radius:10px;padding:10px;margin:10px 0;word-break:break-all}
+footer{color:#5a6b5e;font-size:13px;text-align:center;padding:20px 0}
