@@ -65,6 +65,9 @@ export default function App() {
   const [carregando, setCarregando] = useState(false)
   const [soReservas, setSoReservas] = useState(false)
   const [confirmarCancel, setConfirmarCancel] = useState<string | null>(null)
+  const [confirmarDescadastro, setConfirmarDescadastro] = useState<string | null>(null)
+  const [editandoId, setEditandoId] = useState<string | null>(null)
+  const [editMot, setEditMot] = useState({ nome: '', whatsapp: '', modelo_carro: '', placa: '', lugares_total: 4, chave_pix: '', aceita_dinheiro: true, aceita_cartao: false })
 
   // Formulários
   const [mot, setMot] = useState({ nome: '', whatsapp: '', modelo_carro: '', placa: '', lugares_total: 4, chave_pix: '', aceita_dinheiro: true, aceita_cartao: false })
@@ -135,6 +138,24 @@ export default function App() {
       lugares_total: mot.lugares_total, chave_pix: mot.chave_pix || null,
       aceita_dinheiro: mot.aceita_dinheiro, aceita_cartao: mot.aceita_cartao, ativo: true,
     }), 'Motorista cadastrado! Ele mesmo pode cadastrar, alterar o Pix e as formas de pagamento depois.')
+  }
+
+  function comecarEditarMotorista(m: Motorista) {
+    setEditandoId(m.id)
+    setEditMot({ nome: m.nome, whatsapp: m.whatsapp, modelo_carro: m.modelo_carro || '', placa: m.placa || '', lugares_total: m.lugares_total, chave_pix: m.chave_pix || '', aceita_dinheiro: m.aceita_dinheiro, aceita_cartao: m.aceita_cartao })
+  }
+  async function salvarEditarMotorista(m: Motorista) {
+    await acao(() => supabase.from('motoristas').update({
+      nome: editMot.nome, whatsapp: editMot.whatsapp, modelo_carro: editMot.modelo_carro || null, placa: editMot.placa || null,
+      lugares_total: editMot.lugares_total, chave_pix: editMot.chave_pix || null,
+      aceita_dinheiro: editMot.aceita_dinheiro, aceita_cartao: editMot.aceita_cartao,
+    }).eq('id', m.id), 'Dados do motorista corrigidos!')
+    setEditandoId(null)
+  }
+
+  async function descadastrarMotorista(m: Motorista) {
+    await acao(() => supabase.from('motoristas').delete().eq('id', m.id), 'Motorista descadastrado. Ele some da lista e não aparece mais para aceitar corridas nem anunciar saídas.')
+    setConfirmarDescadastro(null)
   }
 
   async function pedirCorrida(e: React.FormEvent) {
@@ -400,11 +421,43 @@ export default function App() {
               <h3>{m.nome} — {m.modelo_carro || 'carro'} • {m.lugares_total} lugares</h3>
               <p>WhatsApp: {m.whatsapp} • Placa: {m.placa || '—'}</p>
               <p><MediaEstrelas notas={notasMotorista(m.id)} nome={m.nome} /></p>
+              {editandoId === m.id ? (
+                <div>
+                  <h3>Corrigir os dados — se errou alguma coisa, arruma aqui</h3>
+                  <div className="row">
+                    <div><label>Nome</label><input required value={editMot.nome} onChange={(e) => setEditMot({ ...editMot, nome: e.target.value })} /></div>
+                    <div><label>WhatsApp</label><input required value={editMot.whatsapp} onChange={(e) => setEditMot({ ...editMot, whatsapp: e.target.value })} /></div>
+                  </div>
+                  <div className="row">
+                    <div><label>Carro (modelo)</label><input value={editMot.modelo_carro} onChange={(e) => setEditMot({ ...editMot, modelo_carro: e.target.value })} /></div>
+                    <div><label>Placa</label><input value={editMot.placa} onChange={(e) => setEditMot({ ...editMot, placa: e.target.value })} /></div>
+                  </div>
+                  <label>Lugares do carro (lotação)</label>
+                  <select value={editMot.lugares_total} onChange={(e) => setEditMot({ ...editMot, lugares_total: Number(e.target.value) })}><option value={4}>4 lugares</option><option value={6}>6 lugares</option></select>
+                  <label>Chave Pix</label>
+                  <input value={editMot.chave_pix} onChange={(e) => setEditMot({ ...editMot, chave_pix: e.target.value })} />
+                  <label><input type="checkbox" checked={editMot.aceita_dinheiro} onChange={(e) => setEditMot({ ...editMot, aceita_dinheiro: e.target.checked })} /> Aceita dinheiro (espécie)</label>
+                  <label><input type="checkbox" checked={editMot.aceita_cartao} onChange={(e) => setEditMot({ ...editMot, aceita_cartao: e.target.checked })} /> Aceita cartão</label>
+                  <button className="btn small" type="button" onClick={() => salvarEditarMotorista(m)}>Salvar correção</button>{' '}
+                  <button className="btn secondary small" type="button" onClick={() => setEditandoId(null)}>Cancelar — não mudar nada</button>
+                </div>
+              ) : (
+                <button className="btn secondary small" type="button" onClick={() => comecarEditarMotorista(m)}>Alterar dados — corrigir nome, carro, placa, lugares ou Pix</button>
+              )}
               <PixBox m={m} />
               <button className="btn secondary small" type="button" onClick={async () => { await supabase.from('motoristas').update({ ativo: !m.ativo }).eq('id', m.id); carregar() }}>{m.ativo ? 'Ficar indisponível' : 'Ficar disponível'}</button>
               <button className="btn secondary small" type="button" onClick={async () => { const pix = prompt('Nova chave Pix:', m.chave_pix || ''); if (pix !== null) { await supabase.from('motoristas').update({ chave_pix: pix || null }).eq('id', m.id); carregar() } }}>Alterar chave Pix</button>
               <button className="btn secondary small" type="button" onClick={async () => { await supabase.from('motoristas').update({ aceita_dinheiro: !m.aceita_dinheiro }).eq('id', m.id); carregar() }}>Dinheiro: {m.aceita_dinheiro ? 'sim' : 'não'}</button>
               <button className="btn secondary small" type="button" onClick={async () => { await supabase.from('motoristas').update({ aceita_cartao: !m.aceita_cartao }).eq('id', m.id); carregar() }}>Cartão: {m.aceita_cartao ? 'sim' : 'não'}</button>
+              {confirmarDescadastro !== m.id ? (
+                <button className="btn danger small" type="button" onClick={() => setConfirmarDescadastro(m.id)}>Descadastrar motorista</button>
+              ) : (
+                <span>
+                  <strong>Descadastrar {m.nome} mesmo?</strong>{' '}
+                  <button className="btn danger small" type="button" onClick={() => descadastrarMotorista(m)}>Sim, descadastrar</button>{' '}
+                  <button className="btn secondary small" type="button" onClick={() => setConfirmarDescadastro(null)}>Voltar — não descadastrar</button>
+                </span>
+              )}
             </div>
           ))}
           <div className="card">
