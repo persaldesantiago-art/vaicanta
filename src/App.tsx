@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase, supabaseConfigured } from './supabase'
 import { LOCAIS, TEMPOS_SAINDO, conceitoDaMedia, formatarValor, mediaNotas } from './types'
 import type { Avaliacao, Motorista, Passageiro, Pedido, Reserva, Saida } from './types'
+import logoVaiCanta from './logo-vaicanta.webp'
 
 function Estrelas({ valor, onChange }: { valor: number; onChange: (n: number) => void }) {
   return (
@@ -28,23 +29,8 @@ function MediaEstrelas({ notas, nome }: { notas: number[]; nome: string }) {
 function Capa() {
   return (
     <div className="cover">
-      <svg viewBox="0 0 980 260" role="img" aria-label="Desenho simples de um carro verde numa estrada entre duas cidadezinhas">
-        <rect width="980" height="260" fill="#dff3e3" />
-        <circle cx="820" cy="48" r="26" fill="#ffd34d" />
-        <rect x="0" y="180" width="980" height="80" fill="#8a9a8d" />
-        <rect x="0" y="196" width="980" height="8" fill="#fff" />
-        <g fill="#f4f6f4"><rect x="70" y="120" width="90" height="60" /><rect x="820" y="110" width="100" height="70" /></g>
-        <g fill="#2f7a4a"><rect x="92" y="100" width="46" height="22" /><rect x="842" y="90" width="56" height="22" /></g>
-        <g fill="#1a9e4b">
-          <rect x="330" y="120" width="320" height="52" rx="18" />
-          <rect x="390" y="88" width="180" height="44" rx="16" />
-        </g>
-        <g fill="#dff3e3"><rect x="405" y="96" width="60" height="28" rx="6" /><rect x="478" y="96" width="60" height="28" rx="6" /></g>
-        <circle cx="410" cy="176" r="26" fill="#1c2b1e" /><circle cx="410" cy="176" r="11" fill="#cfd8cf" />
-        <circle cx="580" cy="176" r="26" fill="#1c2b1e" /><circle cx="580" cy="176" r="11" fill="#cfd8cf" />
-      </svg>
+      <img className="cover-logo" src={logoVaiCanta} alt="VaiCantá — Zafira branca desenhada, fundo verde, Vai em branco e Cantá em amarelo" />
       <div className="cover-text">
-        <h1>Vai<span>Cantá</span></h1>
         <p>Transporte Intermunicipal • Lotação • Cantá • Roraima</p>
         <p className="muted">Cantá ↔ Boa Vista — também Cantazinho e Taba Lascada. Sem Alto Alegre por enquanto.</p>
       </div>
